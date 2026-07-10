@@ -1,0 +1,179 @@
+<header class="nav">
+  <span class="nav__mark">J.F</span>
+  <nav class="nav__links">
+    <button (click)="scrollTo('about')">Perfil</button>
+    <button (click)="scrollTo('pipeline')">Trayectoria</button>
+    <button (click)="scrollTo('skills')">Stack</button>
+    <button (click)="scrollTo('projects')">Proyectos</button>
+    <button (click)="scrollTo('publications')">Publicaciones</button>
+    <button (click)="scrollTo('certifications')">Certificaciones</button>
+    <button (click)="scrollTo('contact')" class="nav__cta">Contacto</button>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__copy">
+      <p class="hero__name">Joselyn Franco Avila</p>
+      <p class="eyebrow">Ingeniería en Tecnologías de la Información · UTMACH · Machala, Ecuador</p>
+      <h1>
+        IA aplicada, software <span class="accent-gold">que resuelve problemas reales.</span>
+      </h1>
+      <p class="hero__lead">
+        Desarrollo software y automatizo procesos de negocio, aplico machine learning a
+        movilidad segura y visión por computadora, y publico investigación en revistas
+        indexadas — desde sesgos en IA hasta seguridad de redes empresariales.
+      </p>
+      <div class="hero__actions">
+        <button class="btn btn--primary" (click)="scrollTo('projects')">Ver proyectos</button>
+        <button class="btn btn--ghost" (click)="scrollTo('contact')">Hablemos</button>
+      </div>
+    </div>
+
+    <div class="hero__pipeline" aria-hidden="true">
+      <svg viewBox="0 0 420 320" class="pipeline-svg">
+        <!-- connecting rails -->
+        <path d="M 70 70 C 150 70, 150 160, 210 160" class="rail rail--bronze"></path>
+        <path d="M 210 160 C 270 160, 270 250, 350 250" class="rail rail--silver"></path>
+
+        <!-- flowing data dots -->
+        <circle r="4" class="dot dot--1"><animateMotion dur="3.2s" repeatCount="indefinite" path="M 70 70 C 150 70, 150 160, 210 160"/></circle>
+        <circle r="4" class="dot dot--2"><animateMotion dur="3.2s" begin="1s" repeatCount="indefinite" path="M 70 70 C 150 70, 150 160, 210 160"/></circle>
+        <circle r="4" class="dot dot--3"><animateMotion dur="2.8s" repeatCount="indefinite" path="M 210 160 C 270 160, 270 250, 350 250"/></circle>
+        <circle r="4" class="dot dot--4"><animateMotion dur="2.8s" begin="1.3s" repeatCount="indefinite" path="M 210 160 C 270 160, 270 250, 350 250"/></circle>
+
+        <!-- nodes: bronze / silver / gold -->
+        <g class="node node--bronze">
+          <circle cx="70" cy="70" r="34"></circle>
+          <text x="70" y="66">RAW</text>
+          <text x="70" y="82" class="node__sub">bronze</text>
+        </g>
+        <g class="node node--silver">
+          <circle cx="210" cy="160" r="34"></circle>
+          <text x="210" y="156">CLEAN</text>
+          <text x="210" y="172" class="node__sub">silver</text>
+        </g>
+        <g class="node node--gold">
+          <circle cx="350" cy="250" r="34"></circle>
+          <text x="350" y="246">DECIDE</text>
+          <text x="350" y="262" class="node__sub">gold</text>
+        </g>
+      </svg>
+      <p class="pipeline-caption">De dato crudo a decisión — así diseño cada automatización.</p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <p class="section-label">Perfil</p>
+    <p class="about__text">
+      Estudiante de Ingeniería en Tecnologías de la Información en la Universidad Técnica de
+      Machala (9.º semestre). Actualmente <strong>Junior Software Developer</strong> en
+      <strong>BEESMARTEC LLC</strong>, y desarrolladora de software en el Colectivo de Vinculación
+      de la UTMACH, donde construyo una aplicación móvil con botón de pánico y un dashboard de
+      monitoreo para el Movimiento de Mujeres de El Oro (MMO). Investigadora con publicaciones
+      indexadas sobre sesgos en IA, políticas económicas y herramientas SIG, y becaria/ponente en
+      PHAWAI + TARECDA 2025 en Arequipa, Perú.
+    </p>
+  </section>
+
+  <!-- TIMELINE / PIPELINE -->
+  <section id="pipeline" class="timeline">
+    <p class="section-label">Trayectoria</p>
+    <h2>De la materia prima a la decisión</h2>
+    <div class="timeline__list">
+      <div class="timeline__item" *ngFor="let item of timeline">
+        <span class="stage-chip" [class]="'stage-chip--' + item.stage.toLowerCase()">{{ item.stage }}</span>
+        <div class="timeline__body">
+          <p class="timeline__date">{{ item.date }}</p>
+          <h3>{{ item.title }}</h3>
+          <p class="timeline__place">{{ item.place }}</p>
+          <p class="timeline__detail">{{ item.detail }}</p>
+          <a *ngIf="item.link" [href]="item.link" target="_blank" rel="noopener" class="link-out">Ver recap</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="skills">
+    <p class="section-label">Stack</p>
+    <h2>Herramientas por capa</h2>
+    <div class="skills__grid">
+      <div class="skills__group" *ngFor="let group of skills">
+        <h3>{{ group.label }}</h3>
+        <ul>
+          <li *ngFor="let item of group.items">{{ item }}</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="projects">
+    <p class="section-label">Proyectos</p>
+    <h2>Trabajo curado, capa gold</h2>
+    <div class="projects__grid">
+      <article class="project-card" *ngFor="let p of projects">
+        <p class="project-card__tag">{{ p.tag }}</p>
+        <h3>{{ p.title }}</h3>
+        <p class="project-card__detail">{{ p.detail }}</p>
+        <div class="project-card__stack">
+          <span *ngFor="let s of p.stack">{{ s }}</span>
+        </div>
+        <a *ngIf="p.link" [href]="p.link" target="_blank" rel="noopener" class="link-out">Ver proyecto</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section id="publications" class="publications">
+    <p class="section-label">Publicaciones</p>
+    <h2>Investigación</h2>
+    <div class="publications__list">
+      <div class="publication" *ngFor="let pub of publications">
+        <div class="publication__meta">
+          <span class="publication__venue">{{ pub.venue }}</span>
+          <span class="publication__status">{{ pub.status }}</span>
+        </div>
+        <h3>{{ pub.title }}</h3>
+        <p>{{ pub.detail }}</p>
+        <a *ngIf="pub.link" [href]="pub.link" target="_blank" rel="noopener" class="link-out">Ver publicación</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications" class="certifications">
+    <p class="section-label">Certificaciones & reconocimientos</p>
+    <h2>Formación continua</h2>
+    <div class="certifications__list">
+      <div class="certification" *ngFor="let c of certifications">
+        <span class="certification__date">{{ c.date }}</span>
+        <div>
+          <h3>{{ c.title }}</h3>
+          <p>{{ c.place }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <p class="section-label">Contacto</p>
+    <h2>¿Construimos algo juntos?</h2>
+    <p class="contact__lead">
+      Abierta a colaboraciones en desarrollo de software, machine learning aplicado y
+      proyectos de investigación con impacto social.
+    </p>
+    <div class="contact__actions">
+      <a class="btn btn--primary" href="mailto:jfranco9@utmachala.edu.ec">Escribir un correo</a>
+      <a class="btn btn--ghost" href="https://linkedin.com/in/joselyn-franco-avila-1a4220200" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>© {{ year }} Joselyn Franco Ávila — Machala, Ecuador.</p>
+</footer>
