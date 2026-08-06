@@ -75,7 +75,7 @@
 /* ---------- HERO ---------- */
 .hero {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: 1fr 1fr;
   gap: 3rem;
   align-items: center;
   padding: clamp(3rem, 8vw, 4rem) clamp(1.25rem, 5vw, 4rem);
@@ -118,9 +118,11 @@
   }
 
   &__lead {
-    font-size: 1.05rem;
-    line-height: 1.65;
-    color: var(--paper-dim);
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    letter-spacing: 0.04em;
+    line-height: 1.7;
+    color: var(--silver);
     margin-bottom: 2.25rem;
   }
 
@@ -174,7 +176,7 @@
 
 .pipeline-svg {
   width: 100%;
-  max-width: 420px;
+  max-width: 560px;
   height: auto;
 }
 
@@ -385,8 +387,12 @@ section h2 {
 /* ---------- PROJECTS ---------- */
 .projects__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
   gap: 1.5rem;
+
+  @media (max-width: 960px) {
+    grid-template-columns: 1fr;
+  }
 }
 
 .project-card {
@@ -429,6 +435,7 @@ section h2 {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
+    margin-bottom: 0;
 
     span {
       font-family: var(--font-mono);
@@ -439,6 +446,13 @@ section h2 {
       padding: 0.25rem 0.6rem;
       border-radius: 999px;
     }
+  }
+
+  &__links {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-top: 1.25rem;
   }
 }
 
@@ -546,6 +560,10 @@ section h2 {
     gap: 1rem;
     flex-wrap: wrap;
   }
+
+  &__linkedin {
+    gap: 0.6rem;
+  }
 }
 
 /* ---------- FOOTER ---------- */
@@ -589,5 +607,20 @@ section h2 {
 
   &:hover::after {
     transform: translateX(2px);
+  }
+
+  &--ghost {
+    border-color: var(--line);
+    color: var(--silver);
+
+    &::after {
+      content: '↗';
+    }
+
+    &:hover {
+      background: var(--panel-2);
+      color: var(--paper);
+      border-color: var(--silver);
+    }
   }
 }

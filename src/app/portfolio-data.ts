@@ -13,6 +13,7 @@ export interface Project {
   detail: string;
   stack: string[];
   link?: string;
+  githubLink?: string;
 }
 
 export interface SkillGroup {
@@ -78,26 +79,21 @@ export const TIMELINE: TimelineItem[] = [
 
 export const PROJECTS: Project[] = [
   {
-    tag: 'Investigación · Movilidad segura',
-    title: 'UrbanSafe',
+    tag: 'Inteligencia Artificial Conversacional',
+    title: 'Kintu Finance AI',
     detail:
-      'Plataforma predictiva de seguridad urbana para Ecuador y Perú (2018–2024, datos oficiales de ministerios). Integra predicción de accidentes, estimación de riesgo delictivo, detección de zonas críticas y ruteo que minimiza peligrosidad. Presentado en PHAWAI + TARECDA 2025.',
-    stack: ['XGBoost', 'Random Forest', 'DBSCAN', 'OSMnx']
+      'Asistente financiero desarrollado en Agentic Scale – Ecuador Tech Week 2026. Registra transacciones por lenguaje natural, gestiona presupuestos y genera análisis conversacionales. Arquitectura de AI Agents con guardrails, validación con Zod e integración Web + Telegram.',
+    stack: ['React', 'TanStack Start', 'TypeScript', 'Supabase', 'Groq', 'Llama 3.3', 'Vercel AI SDK', 'Telegram Bot'],
+    link: 'https://kintuai-psi.vercel.app/chat',
+    githubLink: 'https://github.com/jossfranco2005-maker/Kintu-main'
   },
   {
     tag: 'Visión por computadora',
     title: 'Detección de especies marinas con YOLOv8',
     detail:
       'Estudio comparativo de YOLOv8n/s/m sobre imágenes submarinas (MarineDataset_v5, 6.853 imágenes, GPU Tesla T4). YOLOv8s obtuvo el mejor balance entre rendimiento y eficiencia: Precisión 0.747, Recall 0.759, mAP@0.5 0.805.',
-    stack: ['YOLOv8', 'TensorFlow', 'Python', 'GitHub'],
-    link: 'https://github.com/JoselynFrancoA/DL_Proyecto_FrancoJoselyn_DeteccionObjetos'
-  },
-  {
-    tag: 'Impacto social',
-    title: 'Sistema de alerta para víctimas de violencia · MMO',
-    detail:
-      'Aplicación móvil con botón de pánico y geolocalización, más un dashboard de monitoreo de alertas en tiempo real, para mujeres afectadas por violencia de género en la provincia de El Oro.',
-    stack: ['Angular', 'Ionic', 'Geolocalización', 'Dashboard web']
+    stack: ['YOLOv8', 'TensorFlow', 'Python'],
+    githubLink: 'https://github.com/JoselynFrancoA/DL_Proyecto_FrancoJoselyn_DeteccionObjetos'
   },
   {
     tag: 'Análisis de datos',
@@ -106,33 +102,97 @@ export const PROJECTS: Project[] = [
       'Dashboard publicado en Tableau Public que cruza datos del INEC con políticas económicas y eventos históricos. Vinculado a la publicación indexada en Revista Espacios.',
     stack: ['Tableau Public', 'INEC', 'Análisis socioeconómico'],
     link: 'https://public.tableau.com/app/profile/joselyn.franco/viz/PANORAMADELDESEMPLEOENECUADOR/D-S1'
+  },
+  {
+    tag: 'Investigación · Movilidad segura',
+    title: 'UrbanSafe',
+    detail:
+      'Plataforma predictiva de seguridad urbana para Ecuador y Perú (2018–2024, datos oficiales de ministerios). Integra predicción de accidentes, estimación de riesgo delictivo, detección de zonas críticas y ruteo que minimiza peligrosidad. Presentado en PHAWAI + TARECDA 2025.',
+    stack: ['XGBoost', 'Random Forest', 'DBSCAN', 'OSMnx']
+  },
+  {
+    tag: 'Impacto social',
+    title: 'Sistema de alerta para víctimas de violencia · MMO',
+    detail:
+      'Aplicación móvil con botón de pánico y geolocalización, más un dashboard de monitoreo de alertas en tiempo real, para mujeres afectadas por violencia de género en la provincia de El Oro.',
+    stack: ['Angular', 'Ionic', 'Geolocalización', 'Dashboard web']
   }
 ];
 
 export const SKILLS: SkillGroup[] = [
   {
-    label: 'ML / DL',
-    items: ['XGBoost', 'Random Forest', 'DBSCAN', 'scikit-learn', 'TensorFlow', 'YOLOv8']
+    label: 'Inteligencia Artificial',
+    items: [
+      'AI Agents',
+      'Machine Learning',
+      'LLMs',
+      'Computer Vision',
+      'Natural Language Processing',
+      'TensorFlow',
+      'scikit-learn',
+      'YOLOv8',
+      'XGBoost',
+      'Random Forest'
+    ]
   },
   {
-    label: 'Programación',
-    items: ['Python', 'Java', 'C#', 'PHP']
+    label: 'Desarrollo Web & Móvil',
+    items: [
+      'React',
+      'TanStack Start',
+      'Angular',
+      'Ionic',
+      'Node.js',
+      'Tailwind CSS',
+      'TypeScript'
+    ]
   },
   {
-    label: 'Frameworks',
-    items: ['Angular', 'Ionic', 'React', 'Vue.js', 'Node.js', 'Tailwind CSS']
+    label: 'Backend & IA Generativa',
+    items: [
+      'Supabase',
+      'PostgreSQL',
+      'Groq',
+      'Vercel AI SDK',
+      'Zod',
+      'Telegram Bot API'
+    ]
   },
   {
-    label: 'Bases de datos',
-    items: ['SQL Server', 'MySQL', 'PostgreSQL', 'Oracle', 'MongoDB']
+    label: 'Bases de Datos',
+    items: [
+      'PostgreSQL',
+      'SQL Server',
+      'MySQL',
+      'Oracle',
+      'MongoDB'
+    ]
   },
   {
-    label: 'Visualización',
-    items: ['Power BI', 'Tableau']
+    label: 'Análisis de Datos',
+    items: [
+      'Power BI',
+      'Tableau',
+      'OSMnx'
+    ]
   },
   {
-    label: 'Otros',
-    items: ['OSMnx', 'ProcessMaker (BPMN)', 'Git', 'GitHub']
+    label: 'Lenguajes',
+    items: [
+      'Python',
+      'TypeScript',
+      'Java',
+      'C#',
+      'PHP'
+    ]
+  },
+  {
+    label: 'Herramientas',
+    items: [
+      'Git',
+      'GitHub',
+      'ProcessMaker (BPMN)'
+    ]
   }
 ];
 
